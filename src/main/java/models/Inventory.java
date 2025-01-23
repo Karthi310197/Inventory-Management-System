@@ -9,4 +9,9 @@ public class Inventory {
     public Inventory() {
         products = new ArrayList<>();
     }
+
+    public List<Product> getProducts() {
+        return products;
+    }
 }
+
