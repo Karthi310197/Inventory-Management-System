@@ -1,0 +1,84 @@
+@startuml
+class WelcomeScreen {
+  - inventory: Inventory
+  + handleCreateFile(): void
+  + handleOpenFile(): void
+  + openInventoryManager(): void
+  + openPointOfSale(): void
+}
+
+class InventoryManager {
+  - inventory: Inventory
+  - inventoryTable: JTable
+  + loadInventoryData(): void
+  + handleAddProduct(): void
+  + handleEditProduct(): void
+  + handleDeleteProduct(): void
+}
+
+class PointOfSale {
+  - inventory: Inventory
+  - cart: Cart
+  - inventoryTable: JTable
+  - cartTable: JTable
+  - totalLabel: JLabel
+  + loadInventoryData(): void
+  + handleAddToCart(): void
+  + handleCheckout(): void
+}
+
+class Inventory {
+  - products: List<Product>
+  + getProducts(): List<Product>
+  + addProduct(Product): void
+  + removeProduct(Product): void
+  + updateProduct(Product): void
+  + loadFromFile(String): void
+  + saveToFile(String): void
+}
+
+class Cart {
+  - cartItems: Map<Product, Integer>
+  + getCartItems(): Map<Product, Integer>
+  + addToCart(Product): void
+  + removeFromCart(Product): void
+  + getTotalCost(): double
+  + clearCart(): void
+}
+
+class Product {
+  - id: String
+  - name: String
+  - description: String
+  - price: double
+  - quantity: int
+  + getId(): String
+  + getName(): String
+  + setName(String)
+  + getDescription(): String
+  + setDescription(String)
+  + getPrice(): double
+  + setPrice(double)
+  + getQuantity(): int
+  + setQuantity(int)
+}
+
+class FileHandler {
+  + saveInventory(List<Product>, String): void
+  + loadInventory(String): List<Product>
+}
+
+class ReceiptGenerator {
+  + generateReceipt(Map<Product, Integer>, double, String): void
+}
+
+WelcomeScreen --> InventoryManager : Navigates to
+WelcomeScreen --> PointOfSale : Navigates to
+InventoryManager --> Inventory : Modifies
+PointOfSale --> Inventory : Updates
+PointOfSale --> Cart : Manages
+Cart --> Product : Contains
+Inventory --> Product : Manages
+Inventory --> FileHandler : Uses
+Cart --> ReceiptGenerator : Generates from
+@enduml
