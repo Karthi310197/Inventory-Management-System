@@ -13,5 +13,23 @@ public class Inventory {
     public List<Product> getProducts() {
         return products;
     }
+
+    public void addProduct(Product product) {
+        products.add(product);
+
+    }
+
+    public void removeProduct(Product product) {
+        products.remove(product);
+
+    }
+
+    public void updateProduct(Product product) {
+
+    }
+
+    public void loadFromFile(String filepath) {
+
+    }
 }
 
