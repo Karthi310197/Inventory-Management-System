@@ -38,4 +38,15 @@ public class Cart {
             product.setQuantity(product.getQuantity() + 1);
         }
     }
+// get the total cost method
+    public double getTotalCost() {
+        return cartItems.entrySet().stream()
+                .mapToDouble(entry ->entry.getKey().getPrice() * entry.getValue()).sum();
+    }
+
+    // clearing the cartItems
+    public void clearCart() {
+        cartItems.clear();
+
+    }
 }
