@@ -16,4 +16,13 @@ public class Cart {
         return cartItems;
     }
 
+
+    // Adding the addToCart method
+
+    public void addToCart(Product product) {
+        cartItems.put(product, cartItems.getOrDefault(product, 0) + 1);
+        product.setQuantity(cartItems.get(product).getQuantity() - 1);
+    }
+
+
 }
