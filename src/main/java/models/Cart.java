@@ -24,5 +24,18 @@ public class Cart {
         product.setQuantity(cartItems.get(product).getQuantity() - 1);
     }
 
+    //removeFromCart method
 
+    public void removeFromCart(Product product) {
+
+        if (cartItems.containsKey(product)) {
+            int currentQuantity = cartItems.get(product).getQuantity();
+            if (currentQuantity == 1) {
+                cartItems.remove(product);
+            } else {
+                cartItems.put(currentQuantity - 1, product);
+            }
+            product.setQuantity(product.getQuantity() + 1);
+        }
+    }
 }
