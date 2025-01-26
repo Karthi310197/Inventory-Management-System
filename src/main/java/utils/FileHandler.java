@@ -28,7 +28,9 @@ public class FileHandler {
 
 
         } catch (IOException e) {
-            throw new RuntimeException(e);
+            System.err.println("Error loading inventory file.");
+            e.printStackTrace();
+            return new ArrayList<>();
         }
     }
     }
