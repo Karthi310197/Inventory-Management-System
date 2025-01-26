@@ -1,5 +1,7 @@
 package models;
 
+import utils.FileHandler;
+
 import java.util.ArrayList;
 import java.util.List;
 
@@ -29,7 +31,7 @@ public class Inventory {
     }
 
     public void loadFromFile(String filepath) {
-
+        products = FileHandler.loadInventory(filepath);
     }
 }
 
