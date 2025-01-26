@@ -14,7 +14,8 @@ import java.util.List;
 public class FileHandler {
     private static final Gson gson = new Gson();
 
-    public static List<Product> loadInventory(String filepath) throws FileNotFoundException {
+    public static List<Product> loadInventory(String filepath) {
+        System.out.println("Loading inventory from file: " + filepath);                                  // Debugging  the code
         try (FileReader reader = new FileReader(filepath)) {
             Type listType = new TypeToken<List<Product>>() {
             }.getType();
@@ -22,10 +23,10 @@ public class FileHandler {
             if (products == null) {
                 System.out.println("File is empty or contains invalid JSON. Initializing empty list");
                 return new ArrayList<>();
+
             }
             System.out.println("Loaded products: " + products);
             return products;
-
 
         } catch (IOException e) {
             System.err.println("Error loading inventory file.");
@@ -33,4 +34,4 @@ public class FileHandler {
             return new ArrayList<>();
         }
     }
-    }
+}
