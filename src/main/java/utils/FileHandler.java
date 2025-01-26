@@ -4,7 +4,9 @@ import com.google.gson.Gson;
 import com.google.gson.reflect.TypeToken;
 import models.Product;
 
+import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
@@ -12,7 +14,7 @@ import java.util.List;
 public class FileHandler {
     private static final Gson gson = new Gson();
 
-    public static List<Product> loadInventory(String filepath) {
+    public static List<Product> loadInventory(String filepath) throws FileNotFoundException {
         try (FileReader reader = new FileReader(filepath)) {
             Type listType = new TypeToken<List<Product>>() {
             }.getType();
@@ -21,7 +23,12 @@ public class FileHandler {
                 System.out.println("File is empty or contains invalid JSON. Initializing empty list");
                 return new ArrayList<>();
             }
+            System.out.println("Loaded products: " + products);
+            return products;
 
 
+        } catch (IOException e) {
+            throw new RuntimeException(e);
         }
+    }
     }
