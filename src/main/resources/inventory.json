@@ -1,0 +1,11 @@
+[ {"id":"P001","name":"Washing machine","description":"A quick washing","price":1000.0,"quantity":5},
+  {"id":"P002","name":"Television","description":" 40 inch HD Ultra clarity","price":200.0,"quantity":10},
+  {"id":"P003","name":"Laptop","description":"Gaming laptop","price":99.99,"quantity":15},
+  {"id":"P004","name":"Refrigerator","description":"Quick and ECO mode","price":49.99,"quantity":20},
+  {"id":"P005","name":"Vacuum cleaner","description":"power to clean","price":350.0,"quantity":8},
+  {"id":"P006","name":"Heater","description":"warming","price":1778.0,"quantity":2},
+  {"id":"P007","name":"Iron box", "description": "Ironing","price": 200.0,"quantity": 5}
+]
+
+
+
