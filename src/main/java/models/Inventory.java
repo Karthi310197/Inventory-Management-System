@@ -1,7 +1,6 @@
 package models;
 
 import utils.FileHandler;
-
 import java.util.ArrayList;
 import java.util.List;
 
@@ -37,6 +36,10 @@ public class Inventory {
     public void saveToFile(String filepath) {
 
         FileHandler.saveInventory(products, filepath);
+    }
+
+    private void save() {
+        FileHandler.saveInventory(products, "inventory.json");
     }
 
 }
