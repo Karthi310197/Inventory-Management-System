@@ -6,6 +6,7 @@ import models.Product;
 
 import java.io.FileNotFoundException;
 import java.io.FileReader;
+import java.io.FileWriter;
 import java.io.IOException;
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -32,6 +33,13 @@ public class FileHandler {
             System.err.println("Error loading inventory file.");
             e.printStackTrace();
             return new ArrayList<>();
+        }
+    }
+
+    public static void saveInventory(List<Product> products, String filepath) throws IOException {
+        try (FileWriter writer = new FileWriter(filepath)) {
+            gson.toJson(products, writer);
+            System.out.println("Products saved successfully.");
         }
     }
 }
