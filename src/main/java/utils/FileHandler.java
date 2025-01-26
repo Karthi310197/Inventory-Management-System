@@ -1,8 +1,11 @@
 package utils;
 
 import com.google.gson.Gson;
+import com.google.gson.reflect.TypeToken;
 import models.Product;
 
+import java.io.FileReader;
+import java.lang.reflect.Type;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -10,7 +13,8 @@ public class FileHandler {
     private static final Gson gson = new Gson();
 
     public static List<Product> loadInventory(String filepath) {
-
-        return new ArrayList<>();
+        try (FileReader reader = new FileReader(filepath)) {
+            Type listType = new TypeToken<List<Product>>() {}.getType();
+        List<Product> products = gson.fromJson(reader, listType);
     }
 }
