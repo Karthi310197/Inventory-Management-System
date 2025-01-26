@@ -36,10 +36,13 @@ public class FileHandler {
         }
     }
 
-    public static void saveInventory(List<Product> products, String filepath) throws IOException {
+    public static void saveInventory(List<Product> products, String filepath){
         try (FileWriter writer = new FileWriter(filepath)) {
             gson.toJson(products, writer);
             System.out.println("Products saved successfully.");
+        } catch (IOException e) {
+            System.err.println("Error saving inventory file.");
+            e.printStackTrace();
         }
     }
 }
