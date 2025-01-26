@@ -33,5 +33,11 @@ public class Inventory {
     public void loadFromFile(String filepath) {
         products = FileHandler.loadInventory(filepath);
     }
+
+    public void saveToFile(String filepath) {
+
+        FileHandler.saveInventory(products, filepath);
+    }
+
 }
 
