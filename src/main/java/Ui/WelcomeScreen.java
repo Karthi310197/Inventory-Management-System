@@ -22,6 +22,7 @@ public class WelcomeScreen extends JFrame {
         StartUI();
 
 
+
     }
 
 
@@ -44,9 +45,30 @@ public class WelcomeScreen extends JFrame {
         filePanel.add(inventoryManagerButton);
         filePanel.add(pointOfSaleButton);
 
+        //ActionListeners
+
+        createFileButton.addActionListener(this::handleCreateFile);
+        openFileButton.addActionListener(this::handleOpenFile);
+        closeFileButton.addActionListener(this::handleCloseFile);
+        inventoryManagerButton.addActionListener(e -> openInventoryManager());
+        pointOfSaleButton.addActionListener(e -> openPointOfSale());
+
+    }
 
 
+    private void handleCreateFile(ActionEvent actionEvent)   {
+    }
 
+    private void handleOpenFile(ActionEvent actionEvent) {
+    }
+
+    private void handleCloseFile(ActionEvent actionEvent) {
+    }
+
+    private void openInventoryManager() {
+    }
+
+    private void openPointOfSale() {
     }
 
 }
