@@ -111,13 +111,18 @@ public class WelcomeScreen extends JFrame {
         showStartUI();
     }
 
-
+// Opening the InventoryManager
     private void openInventoryManager() {
         if (inventory == null) {
             JOptionPane.showMessageDialog(this, "Please create or open a file first.", "Error", JOptionPane.ERROR_MESSAGE);
             return;
-
     }
+        InventoryManager inventoryManager = new InventoryManager(inventory, this);
+        inventoryManager.setVisible(true);
+        this.setVisible(false); // Hide the Welcome screen
+
+
+
 
     private void openPointOfSale() {
     }
