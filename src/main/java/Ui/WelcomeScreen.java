@@ -100,8 +100,17 @@ public class WelcomeScreen extends JFrame {
         }
     }
 
+    // For closing the file
+
     private void handleCloseFile(ActionEvent actionEvent) {
+        inventory = null;
+        cart = null;
+        currentFilePath = null;
+        JOptionPane.showMessageDialog(this, "File closed successfully.");
+        showStartUI();
     }
+
+
 
     private void openInventoryManager() {
     }
