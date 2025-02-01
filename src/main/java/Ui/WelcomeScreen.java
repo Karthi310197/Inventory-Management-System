@@ -20,6 +20,8 @@ public class WelcomeScreen extends JFrame {
         setLayout(new BorderLayout());
 
         StartUI();
+        showStartUI();
+
 
 
 
@@ -54,6 +56,14 @@ public class WelcomeScreen extends JFrame {
         pointOfSaleButton.addActionListener(e -> openPointOfSale());
 
     }
+
+// Using this function we can display the create new file and open file
+private void showStartUI() {
+    getContentPane().removeAll();
+    add(initialPanel, BorderLayout.CENTER);
+    revalidate();
+    repaint();
+}
 
 
     private void handleCreateFile(ActionEvent actionEvent)   {
