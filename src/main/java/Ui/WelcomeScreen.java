@@ -9,6 +9,8 @@ import java.awt.event.ActionEvent;
 
 public class WelcomeScreen extends JFrame {
 
+
+    private JPanel initialPanel, filePanel;
     private JButton createFileButton, openFileButton, closeFileButton, inventoryManagerButton, pointOfSaleButton;
 
     public WelcomeScreen() {
@@ -23,14 +25,28 @@ public class WelcomeScreen extends JFrame {
     }
 
 
-    // Setting up the J(Button for welcome screen)
+    // Setting up the J(Button, panel and action listeners for welcome screen)
     private void StartUI() {
-
+    //Buttons
         createFileButton = new JButton("Create New File");
         openFileButton = new JButton("Open File");
         closeFileButton = new JButton("Close Filestore");
         inventoryManagerButton = new JButton("Inventory Manager");
         pointOfSaleButton = new JButton("Point of Sale");
+
+       //Panel
+        initialPanel = new JPanel();
+        initialPanel.add(createFileButton);
+        initialPanel.add(openFileButton);
+
+        filePanel = new JPanel();
+        filePanel.add(closeFileButton);
+        filePanel.add(inventoryManagerButton);
+        filePanel.add(pointOfSaleButton);
+
+
+
+
     }
 
 }
