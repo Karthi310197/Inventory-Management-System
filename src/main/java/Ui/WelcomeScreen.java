@@ -72,10 +72,9 @@ public class WelcomeScreen extends JFrame {
         repaint();
     }
 
-    // For creating the new file
+    // For creating the new file for storing the products
     private void handleCreateFile(ActionEvent actionEvent) {
-
-        JFileChooser fileChooser = new JFileChooser(); // This initializes a file chooser dialog that allows the user to pick a file location.
+        JFileChooser fileChooser = new JFileChooser();    // This initializes a file chooser dialog that allows the user to pick a file location.
         if (fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {  // Display the dialog box
             currentFilePath = fileChooser.getSelectedFile().getAbsolutePath(); //Get the selected file path
             inventory = new Inventory();  // new inventory
@@ -86,7 +85,19 @@ public class WelcomeScreen extends JFrame {
         }
     }
 
+
+// For opening the Existing file which contains the products
+
     private void handleOpenFile(ActionEvent actionEvent) {
+        JFileChooser fileChooser = new JFileChooser();     //initializes a file chooser dialog
+        if (fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {  //dialog box
+            currentFilePath = fileChooser.getSelectedFile().getAbsolutePath(); //Get the selected file path
+            inventory = new Inventory();  // new inventory
+            cart = new Cart();            // new cart
+            inventory.saveToFile(currentFilePath); //savetoFile
+            JOptionPane.showMessageDialog(this, "File loaded successfully.");   // Dialog box
+            showFileUI(); // calls the showFileUI function
+        }
     }
 
     private void handleCloseFile(ActionEvent actionEvent) {
