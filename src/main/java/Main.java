@@ -1,10 +1,18 @@
-import models.Inventory;
+
+import Ui.WelcomeScreen;
+import javax.swing.SwingUtilities;
 
 public class Main {
+    public Main() {
+    }
+
     public static void main(String[] args) {
-        Inventory inventory = new Inventory();
-        System.out.println("Loaded Inventory: " + inventory.getProducts());
+        SwingUtilities.invokeLater(() -> {                // Initialize the welcome screen
+            WelcomeScreen welcomeScreen = new WelcomeScreen();
+            welcomeScreen.setVisible(true);
+        });
     }
 }
+
 
 
