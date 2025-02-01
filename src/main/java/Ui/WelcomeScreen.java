@@ -121,16 +121,18 @@ public class WelcomeScreen extends JFrame {
         inventoryManager.setVisible(true);
         this.setVisible(false); // Hide the Welcome screen
 
-
+    }
 //Opening the POS
         private void openPointOfSale () {
             if (inventory == null || cart == null) {
                 JOptionPane.showMessageDialog(this, "Please create or open a file first.", "Error", JOptionPane.ERROR_MESSAGE);
                 return;
             }
-
+            PointOfSale posScreen = new PointOfSale(inventory, cart, this);
+            posScreen.setVisible(true);
+            this.setVisible(false); // Hide the screen
 
         }
 
     }
-}
+
