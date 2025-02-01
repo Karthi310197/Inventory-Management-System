@@ -3,6 +3,7 @@ package Ui;
 import models.Inventory;
 
 import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
 
 
 public class InventoryManager extends JFrame {
@@ -21,6 +22,12 @@ public class InventoryManager extends JFrame {
 
         this.inventory = inventory;
         this.previousScreen = previousScreen;
+
+
+        // Creating the table
+        String[] columns = {"ID", "Name", "Description", "Price", "Quantity"};
+        DefaultTableModel tableModel = new DefaultTableModel(columns, 0);
+
 
 }
 
