@@ -94,7 +94,7 @@ public class WelcomeScreen extends JFrame {
             currentFilePath = fileChooser.getSelectedFile().getAbsolutePath(); //Get the selected file path
             inventory = new Inventory();  // new inventory
             cart = new Cart();            // new cart
-            inventory.saveToFile(currentFilePath); //savetoFile
+            inventory.loadFromFile(currentFilePath); //load the File
             JOptionPane.showMessageDialog(this, "File loaded successfully.");   // Dialog box
             showFileUI(); // calls the showFileUI function
         }
