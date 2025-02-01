@@ -69,6 +69,10 @@ private void showStartUI() {
     repaint();
 }
 
+private void showFileUI(){
+
+}
+
 
 
 // For creating the new file
@@ -80,7 +84,8 @@ private void showStartUI() {
             inventory = new Inventory();  // new inventory
             cart = new Cart();            // new cart
             inventory.saveToFile(currentFilePath); //savetoFile
-
+            JOptionPane.showMessageDialog(this, "File created successfully.");   // Dialog box
+            showFileUI(); // calls the showFileUI function
         }
     }
     private void handleOpenFile(ActionEvent actionEvent) {
