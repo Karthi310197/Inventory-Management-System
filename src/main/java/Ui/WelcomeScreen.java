@@ -1,6 +1,9 @@
 package Ui;
 
 
+import models.Cart;
+import models.Inventory;
+
 import javax.swing.*;
 import java.awt.*;
 import java.awt.event.ActionEvent;
@@ -8,7 +11,8 @@ import java.awt.event.ActionEvent;
 // Setting the basic welcome screen.
 
 public class WelcomeScreen extends JFrame {
-
+    private Inventory inventory;
+    private Cart cart;
     private String currentFilePath;
     private JPanel initialPanel, filePanel;
     private JButton createFileButton, openFileButton, closeFileButton, inventoryManagerButton, pointOfSaleButton;
@@ -73,7 +77,9 @@ private void showStartUI() {
         JFileChooser fileChooser = new JFileChooser(); // This initializes a file chooser dialog that allows the user to pick a file location.
         if (fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {  // Display the dialog box
             currentFilePath = fileChooser.getSelectedFile().getAbsolutePath(); //Get the selected file path
-
+            inventory = new Inventory();  // new inventory
+            cart = new Cart();            // new cart
+            inventory.saveToFile(currentFilePath); //savetoFile
 
         }
     }
