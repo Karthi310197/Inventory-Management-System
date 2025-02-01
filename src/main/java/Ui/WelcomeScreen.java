@@ -26,22 +26,18 @@ public class WelcomeScreen extends JFrame {
         StartUI();
         showStartUI();
 
-
-
-
     }
-
 
     // Setting up the J(Button, panel and action listeners for welcome screen)
     private void StartUI() {
-    //Buttons
+        //Buttons
         createFileButton = new JButton("Create New File");
         openFileButton = new JButton("Open File");
         closeFileButton = new JButton("Close Filestore");
         inventoryManagerButton = new JButton("Inventory Manager");
         pointOfSaleButton = new JButton("Point of Sale");
 
-       //Panel
+        //Panel
         initialPanel = new JPanel();
         initialPanel.add(createFileButton);
         initialPanel.add(openFileButton);
@@ -61,21 +57,22 @@ public class WelcomeScreen extends JFrame {
 
     }
 
-// Using this function we can display the create new file and open file
-private void showStartUI() {
-    getContentPane().removeAll();
-    add(initialPanel, BorderLayout.CENTER);
-    revalidate();
-    repaint();
-}
+    // Using this function we can display the create new file and open file
+    private void showStartUI() {
+        getContentPane().removeAll();
+        add(initialPanel, BorderLayout.CENTER);
+        revalidate();
+        repaint();
+    }
+// For refreshing the File and every time it will refresh and create new.
+    private void showFileUI() {
+        getContentPane().removeAll();
+        add(filePanel, BorderLayout.CENTER);
+        revalidate();
+        repaint();
+    }
 
-private void showFileUI(){
-
-}
-
-
-
-// For creating the new file
+    // For creating the new file
     private void handleCreateFile(ActionEvent actionEvent) {
 
         JFileChooser fileChooser = new JFileChooser(); // This initializes a file chooser dialog that allows the user to pick a file location.
@@ -88,6 +85,7 @@ private void showFileUI(){
             showFileUI(); // calls the showFileUI function
         }
     }
+
     private void handleOpenFile(ActionEvent actionEvent) {
     }
 
