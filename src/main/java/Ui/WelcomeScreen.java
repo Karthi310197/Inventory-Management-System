@@ -9,7 +9,7 @@ import java.awt.event.ActionEvent;
 
 public class WelcomeScreen extends JFrame {
 
-
+    private String currentFilePath;
     private JPanel initialPanel, filePanel;
     private JButton createFileButton, openFileButton, closeFileButton, inventoryManagerButton, pointOfSaleButton;
 
@@ -72,6 +72,9 @@ private void showStartUI() {
 
         JFileChooser fileChooser = new JFileChooser(); // This initializes a file chooser dialog that allows the user to pick a file location.
         if (fileChooser.showSaveDialog(this) == JFileChooser.APPROVE_OPTION) {  // Display the dialog box
+            currentFilePath = fileChooser.getSelectedFile().getAbsolutePath(); //Get the selected file path
+
+
         }
     }
     private void handleOpenFile(ActionEvent actionEvent) {
