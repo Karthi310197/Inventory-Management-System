@@ -64,7 +64,8 @@ public class WelcomeScreen extends JFrame {
         revalidate();
         repaint();
     }
-// For refreshing the File and every time it will refresh and create new.
+
+    // For refreshing the File and every time it will refresh and create new.
     private void showFileUI() {
         getContentPane().removeAll();
         add(filePanel, BorderLayout.CENTER);
@@ -111,8 +112,11 @@ public class WelcomeScreen extends JFrame {
     }
 
 
-
     private void openInventoryManager() {
+        if (inventory == null) {
+            JOptionPane.showMessageDialog(this, "Please create or open a file first.", "Error", JOptionPane.ERROR_MESSAGE);
+            return;
+
     }
 
     private void openPointOfSale() {
