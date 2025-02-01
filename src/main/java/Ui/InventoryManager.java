@@ -10,6 +10,7 @@ public class InventoryManager extends JFrame {
 
     private final JFrame previousScreen;
     private  Inventory inventory;
+    private JTable inventoryTable;
 
 
     // Setting up the UI
@@ -27,9 +28,13 @@ public class InventoryManager extends JFrame {
         // Creating the table
         String[] columns = {"ID", "Name", "Description", "Price", "Quantity"};
         DefaultTableModel tableModel = new DefaultTableModel(columns, 0);
-
+        inventoryTable = new JTable(tableModel);
+        loadInventoryData(tableModel);  // fills the table with data from inventory.
 
 }
+
+    private void loadInventoryData(DefaultTableModel tableModel) {
+    }
 
     public void setVisible(boolean b) {
     }
