@@ -151,9 +151,15 @@ public class InventoryManager extends JFrame {
                     if (price < 0 || quantity < 0) {          // checking the products quantities
                         JOptionPane.showMessageDialog(this, "Price and quantity must be non-negative.", "Error", JOptionPane.ERROR_MESSAGE);
                         return;
-
                     }
+                    product.setName(name);                   // setting up details which are newly added
+                    product.setDescription(description);
+                    product.setPrice(price);
+                    product.setQuantity(quantity);
+
                 }
+
+
                 catch (NumberFormatException ex) {
 
                 }
