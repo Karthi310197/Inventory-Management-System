@@ -93,8 +93,20 @@ public class InventoryManager extends JFrame {
         };
 
         int option = JOptionPane.showConfirmDialog(this, message, "Add Product", JOptionPane.OK_CANCEL_OPTION);
+        if (option == JOptionPane.OK_OPTION) {
+            try {
+                String id = idField.getText();                                                           // checking the ID validating the Id exists in textfield
+                if (inventory.getProducts().stream().anyMatch(p -> p.getId().equals(id))) {
+                    JOptionPane.showMessageDialog(this, "Product ID already exists.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
 
 
+                }
+
+
+            }
+
+        }
     }
 
     private void handleEditProduct(DefaultTableModel tableModel) {
