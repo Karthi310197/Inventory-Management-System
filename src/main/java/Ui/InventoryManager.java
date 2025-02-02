@@ -141,11 +141,19 @@ public class InventoryManager extends JFrame {
             };
 
             int option = JOptionPane.showConfirmDialog(this, message, "Edit Product", JOptionPane.OK_CANCEL_OPTION); // ok option is there for editing the details
+            if (option == JOptionPane.OK_OPTION) {      // if Ok option is clicked it will proceed further
+                try {
+                    String name = nameField.getText();      //ensure that price and quantity are numbers
+                    String description = descriptionField.getText();
+                    double price = Double.parseDouble(priceField.getText());
+                    int quantity = Integer.parseInt(quantityField.getText());
 
+                }
+                catch (NumberFormatException ex) {
 
+                }
+            }   }
         }
-    }
-
 
     private void handleDeleteProduct(DefaultTableModel tableModel) {
     }
