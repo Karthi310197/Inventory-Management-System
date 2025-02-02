@@ -128,6 +128,11 @@ public class InventoryManager extends JFrame {
         if (selectedRow >= 0) {
             Product product = inventory.getProducts().get(selectedRow);
 
+            JTextField nameField = new JTextField(product.getName());   //checking the input fields
+            JTextField descriptionField = new JTextField(product.getDescription());
+            JTextField priceField = new JTextField(String.valueOf(product.getPrice()));
+            JTextField quantityField = new JTextField(String.valueOf(product.getQuantity()));
+
         }
     }
 
