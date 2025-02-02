@@ -96,12 +96,12 @@ public class InventoryManager extends JFrame {
                     product.getDescription(),
                     product.getPrice(),
                     product.getQuantity()
-
-
             });
         }
 
-
+        if (tableModel.getRowCount() > 0) {
+            inventoryTable.setRowSelectionInterval(0, 0); // Auto-select the first row
+        }
     }
 
 }
