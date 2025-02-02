@@ -133,6 +133,14 @@ public class InventoryManager extends JFrame {
             JTextField priceField = new JTextField(String.valueOf(product.getPrice()));
             JTextField quantityField = new JTextField(String.valueOf(product.getQuantity()));
 
+            Object[] message = {                         //messages shown in the dialog box
+                    "Name:", nameField,
+                    "Description:", descriptionField,
+                    "Price:", priceField,
+                    "Quantity:", quantityField
+            };
+
+
         }
     }
 
