@@ -164,14 +164,14 @@ public class InventoryManager extends JFrame {
 
                     inventory.updateProduct(product);
 
+                } catch (NumberFormatException ex) {    // incase of any error the warning message will shows up
+                    JOptionPane.showMessageDialog(this, "Invalid input for price or quantity.", "Error", JOptionPane.ERROR_MESSAGE);
                 }
-
-
-                catch (NumberFormatException ex) {
-
-                }
-            }   }
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "Select a product to edit.", "Error", JOptionPane.WARNING_MESSAGE);
         }
+    }
 
     private void handleDeleteProduct(DefaultTableModel tableModel) {
     }
