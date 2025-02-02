@@ -56,6 +56,24 @@ public class InventoryManager extends JFrame {
         add(buttonPanel, BorderLayout.SOUTH);
 
 
+
+        // Setting up the Button actions
+
+        addButton.addActionListener(e -> handleAddProduct(tableModel));
+        editButton.addActionListener(e -> handleEditProduct(tableModel));
+        deleteButton.addActionListener(e -> handleDeleteProduct(tableModel));
+
+
+
+    }
+
+    private void handleDeleteProduct(DefaultTableModel tableModel) {
+    }
+
+    private void handleEditProduct(DefaultTableModel tableModel) {
+    }
+
+    private void handleAddProduct(DefaultTableModel tableModel) {
     }
 
     private void loadInventoryData(DefaultTableModel tableModel) {
