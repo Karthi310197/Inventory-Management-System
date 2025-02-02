@@ -83,6 +83,18 @@ public class InventoryManager extends JFrame {
         JTextField descriptionField = new JTextField();
         JTextField priceField = new JTextField();
         JTextField quantityField = new JTextField();
+
+        Object[] message = {
+                "ID:", idField,
+                "Name:", nameField,
+                "Description:", descriptionField,
+                "Price:", priceField,
+                "Quantity:", quantityField
+        };
+
+        int option = JOptionPane.showConfirmDialog(this, message, "Add Product", JOptionPane.OK_CANCEL_OPTION);
+
+
     }
 
     private void handleEditProduct(DefaultTableModel tableModel) {
