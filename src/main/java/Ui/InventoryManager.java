@@ -115,8 +115,9 @@ public class InventoryManager extends JFrame {
                 inventory.addProduct(product);
                 tableModel.addRow(new Object[]{id, name, description, price, quantity});
 
+            }catch (NumberFormatException ex) {                      // Catching the exception error
+                JOptionPane.showMessageDialog(this, "Invalid input for price or quantity.", "Error", JOptionPane.ERROR_MESSAGE);
             }
-
 
         }
     }
