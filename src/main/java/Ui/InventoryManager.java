@@ -74,18 +74,26 @@ public class InventoryManager extends JFrame {
 
     }
 
-    private void handleDeleteProduct(DefaultTableModel tableModel) {
+    private void handleAddProduct(DefaultTableModel tableModel) {
+
+        //Create Input Fields for Product Details
+
+        JTextField idField = new JTextField();
+        JTextField nameField = new JTextField();
+        JTextField descriptionField = new JTextField();
+        JTextField priceField = new JTextField();
+        JTextField quantityField = new JTextField();
     }
 
     private void handleEditProduct(DefaultTableModel tableModel) {
     }
 
-    private void handleAddProduct(DefaultTableModel tableModel) {
+
+    private void handleDeleteProduct(DefaultTableModel tableModel) {
     }
 
+
     private void loadInventoryData(DefaultTableModel tableModel) {
-
-
 
         List<Product> products = inventory.getProducts();//  populates the table with updated inventory data.
         tableModel.setRowCount(0); // Clear the table
