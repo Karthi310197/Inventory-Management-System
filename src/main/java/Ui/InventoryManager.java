@@ -4,6 +4,7 @@ import models.Inventory;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
+import java.awt.*;
 
 
 public class InventoryManager extends JFrame {
@@ -30,6 +31,11 @@ public class InventoryManager extends JFrame {
         DefaultTableModel tableModel = new DefaultTableModel(columns, 0);
         inventoryTable = new JTable(tableModel);
         loadInventoryData(tableModel);  // fills the table with data from inventory.
+
+
+        // Adding Table to Scroll Pane
+        JScrollPane tableScrollPane = new JScrollPane(inventoryTable);
+        add(tableScrollPane, BorderLayout.CENTER);
 
 }
 
