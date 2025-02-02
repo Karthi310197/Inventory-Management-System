@@ -140,6 +140,8 @@ public class InventoryManager extends JFrame {
                     "Quantity:", quantityField
             };
 
+            int option = JOptionPane.showConfirmDialog(this, message, "Edit Product", JOptionPane.OK_CANCEL_OPTION); // ok option is there for editing the details
+
 
         }
     }
