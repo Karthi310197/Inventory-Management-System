@@ -1,16 +1,18 @@
 package Ui;
 
 import models.Inventory;
+import models.Product;
 
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.awt.*;
+import java.util.List;
 
 
 public class InventoryManager extends JFrame {
 
     private final JFrame previousScreen;
-    private  Inventory inventory;
+    private Inventory inventory;
     private JTable inventoryTable;
 
 
@@ -56,7 +58,6 @@ public class InventoryManager extends JFrame {
         add(buttonPanel, BorderLayout.SOUTH);
 
 
-
         // Setting up the Button actions
 
         addButton.addActionListener(e -> handleAddProduct(tableModel));
@@ -83,7 +84,21 @@ public class InventoryManager extends JFrame {
     }
 
     private void loadInventoryData(DefaultTableModel tableModel) {
-    }
 
+
+
+        List<Product> products = inventory.getProducts();  //  populates the table with updated inventory data.
+        for (Product product : products) {
+            tableModel.addRow(new Object[]{
+                    product.getId(),
+                    product.getName(),
+                    product.getDescription(),
+                    product.getPrice(),
+                    product.getQuantity()
+            });
+        }
+
+
+    }
 
 }
