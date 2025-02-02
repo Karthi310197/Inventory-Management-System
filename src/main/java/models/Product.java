@@ -57,4 +57,11 @@ public class Product implements Serializable {
         this.quantity = quantity;
     }
 
+    //provides a more readable output.
+
+    @Override
+    public String toString() {
+        return name + " ($" + price + ") - " + quantity + " in stock";
+    }
+
 }
