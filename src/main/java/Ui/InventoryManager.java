@@ -115,7 +115,7 @@ public class InventoryManager extends JFrame {
                 inventory.addProduct(product);
                 tableModel.addRow(new Object[]{id, name, description, price, quantity});
 
-            }catch (NumberFormatException ex) {                      // Catching the exception error
+            } catch (NumberFormatException ex) {                      // Catching the exception error
                 JOptionPane.showMessageDialog(this, "Invalid input for price or quantity.", "Error", JOptionPane.ERROR_MESSAGE);
             }
 
@@ -174,8 +174,15 @@ public class InventoryManager extends JFrame {
     }
 
     private void handleDeleteProduct(DefaultTableModel tableModel) {
+        int selectedRow = inventoryTable.getSelectedRow();   //  select the row from IM
+        if (selectedRow >= 0) {                              // If a row should be greater than zero
+            Product product = inventory.getProducts().get(selectedRow);
+            inventory.removeProduct(product);
+            tableModel.removeRow(selectedRow);
+        } else {                                                // shows warning message.
+            JOptionPane.showMessageDialog(this, "Select a product to delete.", "Error", JOptionPane.WARNING_MESSAGE);
+        }
     }
-
 
     private void loadInventoryData(DefaultTableModel tableModel) {
 
