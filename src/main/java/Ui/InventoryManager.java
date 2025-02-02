@@ -123,6 +123,12 @@ public class InventoryManager extends JFrame {
     }
 
     private void handleEditProduct(DefaultTableModel tableModel) {
+
+        int selectedRow = inventoryTable.getSelectedRow();  //Check if a Product is Selected
+        if (selectedRow >= 0) {
+            Product product = inventory.getProducts().get(selectedRow);
+
+        }
     }
 
 
