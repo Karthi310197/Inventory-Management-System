@@ -37,11 +37,19 @@ public class InventoryManager extends JFrame {
         JScrollPane tableScrollPane = new JScrollPane(inventoryTable);
         add(tableScrollPane, BorderLayout.CENTER);
 
-}
+
+        // Create buttons
+        JPanel buttonPanel = new JPanel();
+        JButton addButton = new JButton("Add Product");
+        JButton editButton = new JButton("Edit Product");
+        JButton deleteButton = new JButton("Delete Product");
+        JButton backButton = new JButton("Back");
+
+
+    }
 
     private void loadInventoryData(DefaultTableModel tableModel) {
     }
 
-    public void setVisible(boolean b) {
-    }
+
 }
