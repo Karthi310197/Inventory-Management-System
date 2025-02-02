@@ -87,7 +87,8 @@ public class InventoryManager extends JFrame {
 
 
 
-        List<Product> products = inventory.getProducts();  //  populates the table with updated inventory data.
+        List<Product> products = inventory.getProducts();//  populates the table with updated inventory data.
+        tableModel.setRowCount(0); // Clear the table
         for (Product product : products) {
             tableModel.addRow(new Object[]{
                     product.getId(),
@@ -95,6 +96,8 @@ public class InventoryManager extends JFrame {
                     product.getDescription(),
                     product.getPrice(),
                     product.getQuantity()
+
+
             });
         }
 
