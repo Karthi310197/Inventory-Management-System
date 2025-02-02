@@ -107,6 +107,10 @@ public class InventoryManager extends JFrame {
                 double price = Double.parseDouble(priceField.getText());
                 int quantity = Integer.parseInt(quantityField.getText());
 
+                if (price < 0 || quantity < 0) {                   // ensures the price and quantity
+                    JOptionPane.showMessageDialog(this, "Price and quantity must be non-negative.", "Error", JOptionPane.ERROR_MESSAGE);
+                    return;
+
 
             }
 
