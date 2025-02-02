@@ -102,9 +102,16 @@ public class InventoryManager extends JFrame {
 
 
                 }
+                String name = nameField.getText();                // retrives the information from textfields
+                String description = descriptionField.getText();
+                double price = Double.parseDouble(priceField.getText());
+                int quantity = Integer.parseInt(quantityField.getText());
 
 
             }
+
+
+
 
         }
     }
