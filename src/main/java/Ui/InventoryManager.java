@@ -143,7 +143,7 @@ public class InventoryManager extends JFrame {
             int option = JOptionPane.showConfirmDialog(this, message, "Edit Product", JOptionPane.OK_CANCEL_OPTION); // ok option is there for editing the details
             if (option == JOptionPane.OK_OPTION) {      // if Ok option is clicked it will proceed further
                 try {
-                    String name = nameField.getText();      //ensure that price and quantity are numbers
+                    String name = nameField.getText();                //ensure that price and quantity are numbers
                     String description = descriptionField.getText();
                     double price = Double.parseDouble(priceField.getText());
                     int quantity = Integer.parseInt(quantityField.getText());
@@ -156,6 +156,13 @@ public class InventoryManager extends JFrame {
                     product.setDescription(description);
                     product.setPrice(price);
                     product.setQuantity(quantity);
+
+                    tableModel.setValueAt(product.getName(), selectedRow, 1);     // update the table and inventory with new details.
+                    tableModel.setValueAt(product.getDescription(), selectedRow, 2);
+                    tableModel.setValueAt(product.getPrice(), selectedRow, 3);
+                    tableModel.setValueAt(product.getQuantity(), selectedRow, 4);
+
+                    inventory.updateProduct(product);
 
                 }
 
