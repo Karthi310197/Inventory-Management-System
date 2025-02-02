@@ -46,6 +46,16 @@ public class InventoryManager extends JFrame {
         JButton backButton = new JButton("Back");
 
 
+        // Adding the buttons
+        buttonPanel.add(addButton);
+        buttonPanel.add(editButton);
+        buttonPanel.add(deleteButton);
+        buttonPanel.add(backButton);
+
+        // Positions of the buttons
+        add(buttonPanel, BorderLayout.SOUTH);
+
+
     }
 
     private void loadInventoryData(DefaultTableModel tableModel) {
