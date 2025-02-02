@@ -63,7 +63,13 @@ public class InventoryManager extends JFrame {
         editButton.addActionListener(e -> handleEditProduct(tableModel));
         deleteButton.addActionListener(e -> handleDeleteProduct(tableModel));
 
-
+        // setting the action for Backbutton it will take to previous screen
+        backButton.addActionListener(e -> {
+            setVisible(false);
+            if (previousScreen != null) {
+                previousScreen.setVisible(true); // Return to the previous screen
+            }
+        });
 
     }
 
