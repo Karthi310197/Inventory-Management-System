@@ -134,7 +134,30 @@ public class PointOfSale extends JFrame {
     }
 
     private void handleRemoveFromCart() {
+        int selectedIndex = cartList.getSelectedIndex();
+        if (selectedIndex >= 0) {
+            String selectedItem = cartList.getSelectedValue();
+            String productName = selectedItem.split(" \\(x")[0]; // Extract product name
+
+            // Find the product in the cart
+            Product productToRemove = null;
+            for (Product product : cart.getCartItems().keySet()) {
+                if (product.getName().equals(productName)) {
+                    productToRemove = product;
+                    break;
+                }
+            }
+
+            if (productToRemove != null) {
+                cart.removeFromCart(productToRemove); // Remove product from the cart
+                updateInventoryList(); // Update inventory UI
+                updateCartList(); // Update cart UI
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "Select an item to remove from the cart.", "Error", JOptionPane.WARNING_MESSAGE);
+        }
     }
+
 
     private void handleCheckout() {
     }
