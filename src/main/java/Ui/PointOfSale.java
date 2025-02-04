@@ -201,7 +201,8 @@ public class PointOfSale extends JFrame {
             return;  // Do not clear cart if user cancels
         }
 
-
+        cart.clearCart();
+        updateCartList();
         }
 
 
