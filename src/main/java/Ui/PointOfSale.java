@@ -17,6 +17,7 @@ public class PointOfSale extends JFrame {
     private final JFrame previousScreen;
 
     private JList<Product> inventoryList;
+    private JList<String> cartList;
 
     public PointOfSale(Inventory inventory, Cart cart, JFrame previousScreen) {
         this.inventory = inventory;
@@ -41,6 +42,24 @@ public class PointOfSale extends JFrame {
         inventoryPanel.add(inventoryLabel, BorderLayout.NORTH);
         inventoryPanel.add(inventoryScrollPane, BorderLayout.CENTER);
         inventoryPanel.add(addToCartButton, BorderLayout.SOUTH);
+
+        // Cart Panel
+        JPanel cartPanel = new JPanel(new BorderLayout());
+        JLabel cartLabel = new JLabel("Cart:");
+        cartList = new JList<>(new DefaultListModel<>());
+        JScrollPane cartScrollPane = new JScrollPane(cartList);
+        JButton removeFromCartButton = new JButton("Remove from Cart");
+        JButton checkoutButton = new JButton("Checkout");
+        JButton backButton = new JButton("Back");
+
+        JPanel cartButtonsPanel = new JPanel();
+        cartButtonsPanel.add(removeFromCartButton);
+        cartButtonsPanel.add(checkoutButton);
+        cartButtonsPanel.add(backButton);
+
+        cartPanel.add(cartLabel, BorderLayout.NORTH);
+        cartPanel.add(cartScrollPane, BorderLayout.CENTER);
+        cartPanel.add(cartButtonsPanel, BorderLayout.SOUTH);
 
     }
 }
