@@ -9,6 +9,7 @@ import utils.ReceiptGenerator;
 import javax.swing.*;
 import java.awt.*;
 import java.io.File;
+import java.io.IOException;
 import java.util.Map;
 
 //Initialize Components in Constructor
@@ -191,9 +192,18 @@ public class PointOfSale extends JFrame {
                 file = new File(file.getAbsolutePath() + ".txt");
             }
 
+            // Save receipt to file
+            ReceiptGenerator.saveReceiptToFile(receiptContent, file.getAbsolutePath());
+
+            JOptionPane.showMessageDialog(this, "Receipt saved successfully at: " + file.getAbsolutePath(), "Success", JOptionPane.INFORMATION_MESSAGE);
+        } else {
+            JOptionPane.showMessageDialog(this, "Checkout canceled.", "Canceled", JOptionPane.WARNING_MESSAGE);
+            return;  // Do not clear cart if user cancels
+        }
+
 
         }
 
 
     }
-}
+
