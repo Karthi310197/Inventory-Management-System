@@ -118,13 +118,26 @@ public class PointOfSale extends JFrame {
         totalLabel.setText("Total: $" + String.format("%.2f", cart.getTotalCost()));
     }
 
+    private void handleAddToCart() {
+        Product selectedProduct = inventoryList.getSelectedValue();
+        if (selectedProduct != null) {
+            try {
+                cart.addToCart(selectedProduct); // Add product to the cart
+                updateInventoryList(); // Update inventory UI
+                updateCartList(); // Update cart UI
+            } catch (IllegalArgumentException ex) {
+                JOptionPane.showMessageDialog(this, ex.getMessage(), "Error", JOptionPane.ERROR_MESSAGE);
+            }
+        } else {
+            JOptionPane.showMessageDialog(this, "Select a product to add to the cart.", "Error", JOptionPane.WARNING_MESSAGE);
+        }
+    }
+
     private void handleRemoveFromCart() {
     }
 
     private void handleCheckout() {
     }
 
-    private void handleAddToCart() {
-    }
 
 }
