@@ -2,6 +2,8 @@ package utils;
 
 import models.Product;
 
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.Map;
 
 public class ReceiptGenerator {
@@ -25,9 +27,13 @@ public class ReceiptGenerator {
 
         return receipt.toString();
 
-        }
-
-
-    public static void saveReceiptToFile(String receiptContent, String absolutePath) {
     }
-}
+
+    // Saves receipt text to a file
+    public static void saveReceiptToFile (String receiptContent, String filepath) throws IOException {
+            try (FileWriter writer = new FileWriter(filepath)) {
+                writer.write(receiptContent);
+            }
+        }
+    }
+
