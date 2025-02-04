@@ -4,6 +4,7 @@ package Ui;
 import models.Cart;
 import models.Inventory;
 import models.Product;
+import utils.ReceiptGenerator;
 
 import javax.swing.*;
 import java.awt.*;
@@ -160,6 +161,23 @@ public class PointOfSale extends JFrame {
 
 
     private void handleCheckout() {
+        if (cart.getCartItems().isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Cart is empty. Add items before checkout.", "Error", JOptionPane.WARNING_MESSAGE);
+            return;
+        }
+
+        // Generate receipt content
+        String receiptContent = ReceiptGenerator.generateReceiptText(cart.getCartItems(), cart.getTotalCost());
+
+        // Display receipt inside a dialog box
+        int confirm = JOptionPane.showConfirmDialog(this, receiptContent, "Receipt Preview", JOptionPane.OK_CANCEL_OPTION, JOptionPane.INFORMATION_MESSAGE);
+
+        if (confirm != JOptionPane.OK_OPTION) {
+            JOptionPane.showMessageDialog(this, "Checkout canceled.", "Canceled", JOptionPane.WARNING_MESSAGE);
+            return;  // Do not proceed if user cancels
+        }
+
+
     }
 
 
