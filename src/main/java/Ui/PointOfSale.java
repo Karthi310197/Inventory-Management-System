@@ -7,6 +7,7 @@ import models.Product;
 
 import javax.swing.*;
 import java.awt.*;
+import java.util.Map;
 
 //Initialize Components in Constructor
 
@@ -84,6 +85,8 @@ public class PointOfSale extends JFrame {
 
         // Load initial data
         updateInventoryList();
+        updateCartList();
+
 
         //Back Button Action - Return to Previous Screen**
         backButton.addActionListener(e -> {
@@ -100,6 +103,19 @@ public class PointOfSale extends JFrame {
             }
         }
         inventoryList.setModel(model);
+    }
+
+    private void updateCartList() {
+        DefaultListModel<String> model = new DefaultListModel<>();
+        for (Map.Entry<Product, Integer> entry : cart.getCartItems().entrySet()) {
+            Product product = entry.getKey();
+            int quantity = entry.getValue();
+            model.addElement(product.getName() + " (x" + quantity + ") - $" + (quantity * product.getPrice()));
+        }
+        cartList.setModel(model);
+
+        // Update total cost
+        totalLabel.setText("Total: $" + String.format("%.2f", cart.getTotalCost()));
     }
 
     private void handleRemoveFromCart() {
