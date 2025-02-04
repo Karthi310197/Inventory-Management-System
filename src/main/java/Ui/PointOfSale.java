@@ -82,7 +82,11 @@ public class PointOfSale extends JFrame {
         addToCartButton.addActionListener(e -> handleAddToCart());
         removeFromCartButton.addActionListener(e -> handleRemoveFromCart());
         checkoutButton.addActionListener(e -> {
-            handleCheckout();
+            try {
+                handleCheckout();
+            } catch (IOException ex) {
+                throw new RuntimeException(ex);
+            }
         });
 
 
@@ -162,7 +166,7 @@ public class PointOfSale extends JFrame {
     }
 
 
-    private void handleCheckout() {
+    private void handleCheckout() throws IOException {
         if (cart.getCartItems().isEmpty()) {
             JOptionPane.showMessageDialog(this, "Cart is empty. Add items before checkout.", "Error", JOptionPane.WARNING_MESSAGE);
             return;
