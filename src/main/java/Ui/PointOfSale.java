@@ -18,6 +18,7 @@ public class PointOfSale extends JFrame {
 
     private JList<Product> inventoryList;
     private JList<String> cartList;
+    private JLabel totalLabel;
 
     public PointOfSale(Inventory inventory, Cart cart, JFrame previousScreen) {
         this.inventory = inventory;
@@ -60,6 +61,13 @@ public class PointOfSale extends JFrame {
         cartPanel.add(cartLabel, BorderLayout.NORTH);
         cartPanel.add(cartScrollPane, BorderLayout.CENTER);
         cartPanel.add(cartButtonsPanel, BorderLayout.SOUTH);
+
+
+        // Total Label
+        JPanel totalPanel = new JPanel(new FlowLayout(FlowLayout.RIGHT));
+        totalLabel = new JLabel("Total: $0.00");
+        totalPanel.add(totalLabel);
+
 
     }
 }
