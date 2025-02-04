@@ -74,7 +74,27 @@ public class PointOfSale extends JFrame {
         add(cartPanel, BorderLayout.EAST);
         add(totalPanel, BorderLayout.SOUTH);
 
+        // Button actions
+        addToCartButton.addActionListener(e -> handleAddToCart());
+        removeFromCartButton.addActionListener(e -> handleRemoveFromCart());
+        checkoutButton.addActionListener(e -> {
+            handleCheckout();
+        });
 
-
+        //Back Button Action - Return to Previous Screen**
+        backButton.addActionListener(e -> {
+            setVisible(false);  // Hide this screen
+            previousScreen.setVisible(true);  // Show the previous screen
+        });
     }
+
+    private void handleRemoveFromCart() {
+    }
+
+    private void handleCheckout() {
+    }
+
+    private void handleAddToCart() {
+    }
+
 }
