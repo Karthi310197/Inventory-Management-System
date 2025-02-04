@@ -203,8 +203,8 @@ public class PointOfSale extends JFrame {
 
         cart.clearCart();
         updateCartList();
-        }
-
-
     }
+
+
+}
 
