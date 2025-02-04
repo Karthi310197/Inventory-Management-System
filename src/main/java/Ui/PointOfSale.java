@@ -81,11 +81,25 @@ public class PointOfSale extends JFrame {
             handleCheckout();
         });
 
+
+        // Load initial data
+        updateInventoryList();
+
         //Back Button Action - Return to Previous Screen**
         backButton.addActionListener(e -> {
             setVisible(false);  // Hide this screen
             previousScreen.setVisible(true);  // Show the previous screen
         });
+    }
+
+    private void updateInventoryList() {
+        DefaultListModel<Product> model = new DefaultListModel<>();
+        for (Product product : inventory.getProducts()) {
+            if (product.getQuantity() > 0) {
+                model.addElement(product);
+            }
+        }
+        inventoryList.setModel(model);
     }
 
     private void handleRemoveFromCart() {
