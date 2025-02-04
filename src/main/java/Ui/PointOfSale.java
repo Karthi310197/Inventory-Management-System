@@ -68,6 +68,13 @@ public class PointOfSale extends JFrame {
         totalLabel = new JLabel("Total: $0.00");
         totalPanel.add(totalLabel);
 
+        // Layout Setup
+        setLayout(new BorderLayout());
+        add(inventoryPanel, BorderLayout.WEST);
+        add(cartPanel, BorderLayout.EAST);
+        add(totalPanel, BorderLayout.SOUTH);
+
+
 
     }
 }
