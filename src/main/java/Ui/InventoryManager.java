@@ -14,6 +14,9 @@ public class InventoryManager extends JFrame {
     private final JFrame previousScreen;
     private Inventory inventory;
     private JTable inventoryTable;
+    private JTextField searchField;
+    private JTextField filterValueField;
+    private JComboBox<String> filterDropdown;
 
 
     // Setting up the UI
@@ -56,6 +59,23 @@ public class InventoryManager extends JFrame {
 
         // Positions of the buttons
         add(buttonPanel, BorderLayout.SOUTH);
+
+
+
+        // Create filter panel
+        JPanel filterPanel = new JPanel(new FlowLayout());
+        filterDropdown = new JComboBox<>(new String[]{"All", "Quantity >=", "Quantity <="});
+        filterValueField = new JTextField(10);
+        JButton filterButton = new JButton("Filter");
+
+        // Add components to filter panel
+        filterPanel.add(new JLabel("Filter By: "));
+        filterPanel.add(filterDropdown);
+        filterPanel.add(filterValueField);
+        filterPanel.add(filterButton);
+
+
+
 
 
         // Setting up the Button actions
