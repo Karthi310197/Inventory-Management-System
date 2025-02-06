@@ -272,6 +272,25 @@ public class InventoryManager extends JFrame {
 
 
     private void searchProduct() {
+        String searchTerm = searchField.getText().trim().toLowerCase();
+        DefaultTableModel tableModel = (DefaultTableModel) inventoryTable.getModel();
+        tableModel.setRowCount(0); // Clear table
+
+        List<Product> products = inventory.getProducts();
+        for (Product product : products) {
+            if (product.getId().toLowerCase().contains(searchTerm) ||
+                    product.getName().toLowerCase().contains(searchTerm) ||
+                    product.getDescription().toLowerCase().contains(searchTerm)) {
+
+                tableModel.addRow(new Object[]{
+                        product.getId(),
+                        product.getName(),
+                        product.getDescription(),
+                        product.getPrice(),
+                        product.getQuantity()
+                });
+            }
+        }
 
 
     }
