@@ -103,6 +103,21 @@ public class InventoryManager extends JFrame {
         // Add the topPanel to the NORTH region
         add(topPanel, BorderLayout.NORTH);
 
+        // Attach action listener to filter button
+        filterButton.addActionListener(e -> filterProducts((DefaultTableModel) inventoryTable.getModel()));
+
+        // Attach action listener to search button
+        searchButton.addActionListener(e -> searchProduct());
+        searchField.addActionListener(e -> searchProduct()); // Enable pressing Enter to search
+
+        // Attach action listener to clear search button
+        clearSearchButton.addActionListener(e -> {
+            searchField.setText(""); // Clear search field
+            loadInventoryData((DefaultTableModel) inventoryTable.getModel()); // Reload full inventory
+        });
+
+
+
 
 
 
@@ -124,6 +139,7 @@ public class InventoryManager extends JFrame {
         });
 
     }
+
 
     private void handleAddProduct(DefaultTableModel tableModel) {
 
@@ -253,5 +269,19 @@ public class InventoryManager extends JFrame {
             inventoryTable.setRowSelectionInterval(0, 0); // Auto-select the first row
         }
     }
+
+
+    private void searchProduct() {
+
+
+    }
+
+    private void filterProducts(DefaultTableModel model) {
+
+
+    }
+
+
+
 
 }
