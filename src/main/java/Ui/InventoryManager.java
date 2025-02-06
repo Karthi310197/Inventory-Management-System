@@ -61,7 +61,6 @@ public class InventoryManager extends JFrame {
         add(buttonPanel, BorderLayout.SOUTH);
 
 
-
         // Create filter panel
         JPanel filterPanel = new JPanel(new FlowLayout());
         filterDropdown = new JComboBox<>(new String[]{"All", "Quantity >=", "Quantity <="});
@@ -115,13 +114,6 @@ public class InventoryManager extends JFrame {
             searchField.setText(""); // Clear search field
             loadInventoryData((DefaultTableModel) inventoryTable.getModel()); // Reload full inventory
         });
-
-
-
-
-
-
-
 
 
         // Setting up the Button actions
@@ -295,18 +287,35 @@ public class InventoryManager extends JFrame {
 
     }
 
-    private void filterProducts(DefaultTableModel model) {
+    private void filterProducts(DefaultTableModel tableModel) {
 
         String selectedFilter = (String) filterDropdown.getSelectedItem();
         String filterValue = filterValueField.getText().trim();
-
         tableModel.setRowCount(0); // Clear the table
+        try {
+            for (Product product : inventory.getProducts()) {
+                boolean matches = switch (selectedFilter) {
+                    case "All" -> true;
+                    case "Quantity >=" -> Integer.parseInt(filterValue) <= product.getQuantity();
+                    case "Quantity <=" -> Integer.parseInt(filterValue) >= product.getQuantity();
+                    default -> false;
+                };
 
-
-
+                if (matches) {
+                    tableModel.addRow(new Object[]{
+                            product.getId(),
+                            product.getName(),
+                            product.getDescription(),
+                            product.getPrice(),
+                            product.getQuantity()
+                    });
+                }
+            }
+        } catch (NumberFormatException ex) {
+            JOptionPane.showMessageDialog(this, "Invalid number format!", "Error", JOptionPane.ERROR_MESSAGE);
+        }
     }
 
-
-
-
 }
+
+
