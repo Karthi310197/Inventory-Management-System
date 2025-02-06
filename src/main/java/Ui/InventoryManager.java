@@ -297,6 +297,12 @@ public class InventoryManager extends JFrame {
 
     private void filterProducts(DefaultTableModel model) {
 
+        String selectedFilter = (String) filterDropdown.getSelectedItem();
+        String filterValue = filterValueField.getText().trim();
+
+        tableModel.setRowCount(0); // Clear the table
+
+
 
     }
 
