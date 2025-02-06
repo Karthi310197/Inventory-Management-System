@@ -87,6 +87,15 @@ public class InventoryManager extends JFrame {
         searchButtonPanel.add(clearSearchButton);
 
 
+        //Position of the buttons
+        searchPanel.add(new JLabel("Search: "), BorderLayout.WEST);
+        searchPanel.add(searchField, BorderLayout.CENTER);
+        searchPanel.add(searchButtonPanel, BorderLayout.EAST);
+
+
+
+
+
 
         // Setting up the Button actions
 
