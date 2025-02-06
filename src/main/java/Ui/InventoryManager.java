@@ -92,6 +92,18 @@ public class InventoryManager extends JFrame {
         searchPanel.add(searchField, BorderLayout.CENTER);
         searchPanel.add(searchButtonPanel, BorderLayout.EAST);
 
+        // Create a container panel to hold both filter and search panels
+        JPanel topPanel = new JPanel();
+        topPanel.setLayout(new GridLayout(2, 1)); // Two rows, one for search and one for filter
+
+        // Add filter and search panels to the topPanel
+        topPanel.add(filterPanel);
+        topPanel.add(searchPanel);
+
+        // Add the topPanel to the NORTH region
+        add(topPanel, BorderLayout.NORTH);
+
+
 
 
 
