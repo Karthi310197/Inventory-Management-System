@@ -75,6 +75,16 @@ public class InventoryManager extends JFrame {
         filterPanel.add(filterButton);
 
 
+        // Create search panel
+        JPanel searchPanel = new JPanel(new BorderLayout());
+        searchField = new JTextField();
+        JButton searchButton = new JButton("Search");
+        JButton clearSearchButton = new JButton("Clear Search"); // New button
+
+        // Create a sub-panel for buttons to align them properly
+        JPanel searchButtonPanel = new JPanel(new FlowLayout());
+        searchButtonPanel.add(searchButton);
+        searchButtonPanel.add(clearSearchButton);
 
 
 
