@@ -1,6 +1,11 @@
 
 import Ui.WelcomeScreen;
-import javax.swing.SwingUtilities;
+import models.Product;
+
+import javax.swing.*;
+import javax.swing.table.DefaultTableModel;
+import java.awt.*;
+import java.util.List;
 
 public class Main {
     public Main() {
@@ -13,6 +18,7 @@ public class Main {
         });
     }
 }
+
 
 
 
