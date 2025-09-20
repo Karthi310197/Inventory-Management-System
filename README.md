@@ -61,7 +61,7 @@ When working on large projects, use of version control is very important to ensu
 
 # Requirements
 
-These requirements are given in 3 parts, detailed below in the **Welcome Screen**, **Inventory Manager**, and **Point of Sale** sections. Each of these sections are intended to be different screens (`JFrame`s) within the application, but you may choose to present the application using more or fewer frames as desired.
+These requirements are given in 3 parts, detailed below in the **Welcome Screen**, **models Manager**, and **Point of Sale** sections. Each of these sections are intended to be different screens (`JFrame`s) within the application, but you may choose to present the application using more or fewer frames as desired.
 
 
 ## General Notes
@@ -76,17 +76,17 @@ Your application should be saving the inventory state to the file after every ch
 1. When the application is first started, the user should be presented with a welcome screen window, which should prompt the user to select an existing filestore, or create a new one.
     + Both options should use a file picker control (`JFileChooser`) for selecting files
 
-2. Following selection of a filestore, the window content should be replaced with 3 options - Close filestore, Open Inventory Manager, and Open Point of Sale.
+2. Following selection of a filestore, the window content should be replaced with 3 options - Close filestore, Open models Manager, and Open Point of Sale.
    + Selecting "Close filestore" should close the current filestore and return the window to the initial create or open filestore prompt
-   + Selecting "Open Inventory Manager" should show the inventory manager content
+   + Selecting "Open models Manager" should show the inventory manager content
    + Selecting "Open Point of Sale" should show the point of sale content
 
 
-## Inventory Manager
+## models Manager
 
 The inventory manager should allow for products to be created, viewed, modified, and removed in the open filestore using appropriate Swing controls. It should ensure that the inventory is saved to the open filestore regularly, without requiring a specific button be pressed. It should also provide an option to return to the Welcome Screen.
 
-1. Inventory items should consist of:
+1. models items should consist of:
    + A unique 10-character identifier, consisting only of numbers and uppercase letters
    + A product name
    + A product description
@@ -96,7 +96,7 @@ The inventory manager should allow for products to be created, viewed, modified,
 2. When opened, inventory items should be initially loaded from the selected filestore
     + A new filestore will not contain any items, the application should handle this without error
 
-3. Inventory items should be displayed in a table. This table should be scrollable, so that large numbers of entries can be displayed
+3. models items should be displayed in a table. This table should be scrollable, so that large numbers of entries can be displayed
 
 4. New inventory items should be able to be created. Values provided for each of the item's fields should be validated, ensuring that the price and stock quantity are numeric values, and that the identifier is unique within the filestore and conforms to the required format
 
@@ -118,7 +118,7 @@ The inventory manager should allow for products to be created, viewed, modified,
 
 The point of sale window should allow a user to browse through a list of products, and allow these to be added to a cart. Many items can be added to a cart as a single transaction, and when ready the user can "checkout", removing items from the inventory and producing a formatted receipt. It should also provide an option to return to the Welcome Screen.
 
-1. Inventory items should be loaded from the open filestore and presented within the window for the user to select from. Only items that are in stock should be shown
+1. models items should be loaded from the open filestore and presented within the window for the user to select from. Only items that are in stock should be shown
 
 2. Items can be selected from the inventory and added to a cart. When an item is added to the cart, this should reduce the available quantity of that item. If the available quantity reduces to 0, the item should no longer appear for selection in the inventory
 
